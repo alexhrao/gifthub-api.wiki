@@ -42,7 +42,7 @@ A `user` has the following properties:
 * `birthday`: The user's birthday as an ISO compliant date (`yyyymmdd`)
 * `groups`: A mutable array of what groups this member is a part of.
 * `default_groups`: An array of `group` references. See [here](https://docs.mongodb.com/manual/tutorial/model-referenced-one-to-many-relationships-between-documents/) for why we are allowing a small, rarely-changing array.
-* `picture`: A URL to this user's image
+* `picture`: A URL to this user's image.
 
 ### Groups
 
