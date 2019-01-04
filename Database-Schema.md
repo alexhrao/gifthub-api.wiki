@@ -13,4 +13,9 @@ Since this project is primarily a learning exercise, the newer the better - To t
 
 ## Base Objects
 
-The database will 
+The database will, to some extent, represent the "real-life" objects of the app. At this point in time, those objects are:
+
+* Users
+* Groups
+* Gifts
+
