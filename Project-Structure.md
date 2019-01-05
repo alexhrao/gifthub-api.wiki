@@ -22,6 +22,22 @@ For example, the `groups` endpoint will have its own folder called `groups`, whi
 
 And more files as we see fit.
 
+So, it could look something like this:
+
+```
+app.js
+
+component1s:
+    index.js
+    component1s.router.js
+    component1s.controller.js
+component2s:
+    index.js
+    component2s.router.js
+    component2s.controller.js
+    helper.js
+...
+```
 ## Module Imports
 
 For each component, importing the component _must_ produce the routing object (i.e., using `router.use(PATH, import.routes);`)
