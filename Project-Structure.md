@@ -76,15 +76,13 @@ export schema from './schema';
 
 ``` js
 import { mongoose.Schema as Schema } from 'mongoose';
-import { schema as User } from '../users';
-import { schema as Group } from '../groups';
 
 export const schema = new Schema({
     name: String,
-    owner: User,
-    target: User,
+    owner: ObjectId,
+    target: ObjectId,
     cost: Float,
-    groups: [Group]
+    groups: [ObjectId]
 });
 ```
 
