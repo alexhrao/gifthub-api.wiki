@@ -68,10 +68,24 @@ app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 `gifts/index.js` looks like this:
 
 ``` js
-import router from './router';
-import schema from './schema';
+export router from './router';
+export schema from './schema';
+```
 
-export {router, schema};
+`gifts/schema.js` looks like this:
+
+``` js
+import { mongoose.Schema as Schema } from 'mongoose';
+import { schema as User } from '../users';
+import { schema as Group } from '../groups';
+
+export const schema = new Schema({
+    name: String,
+    owner: User,
+    target: User,
+    cost: Float,
+    groups: [Group]
+});
 ```
 
 `gifts/router.js` looks like this:
