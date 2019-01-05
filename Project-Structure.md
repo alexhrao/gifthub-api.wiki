@@ -81,16 +81,10 @@ import { access, create, update, delete } from './operations';
 import express from 'express';
 
 const router = express.Router();
-
-// for getting, we must check!
-router.get("/:giftId", checker, access);
-
-// for posting, we always need authorization
-router.post("/", checker, create);
-
-router.put("/:giftId", checker, update);
-
-router.delete("/:giftId", checker, delete);
+router.get("/:giftId", access.authorize, access.execute);
+router.post("/", create.authorize, create.execute);
+router.put("/:giftId", update.authorize, update.execute);
+router.delete("/:giftId", delete.authorize, delete.execute);
 
 export router;
 ```
