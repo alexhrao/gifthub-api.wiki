@@ -12,34 +12,35 @@ The base directory will have most (if not all) of our configuration files, such 
 
 ## `src`
 
-Our source directory is further split into _components_. Each component is a self-contained package that handles all the routing and control flow for that specific endpoint.
+Our source directory is further split into _components_. Each component is a self-contained package that handles all the routing and control flow for that specific endpoint. At a minimum, each component has its own directory.
 
-For example, the `groups` endpoint will have its own folder called `groups`, which would have the following:
+The inner workings of each package is completely up to the package itself - in essence, each could be considered a separate `npm` package (though actual `npm` publishing is not necessary).
 
-* `index.js`
-* `groups.routes.js`
-* `groups.controller.js`
+However, to enable importing, _every_ component _must_ have an `index.js` that exports at least the following:
 
-And more files as we see fit.
+* `router`
+  * The `express` router to use for this path
+* `schema`
+  * The `mongoose` schema to use for this object
 
-So, it could look something like this:
+As time goes on, this list will expand to include other necessary exports
+
+## Example Package
+
+Though the inner workings of each package could be considered a "black box", provided is _one_ possible implementation.
+
+This is our package structure:
 
 ```
-app.js
-
-component1s:
+src
+  app.js
+  gifts
     index.js
-    component1s.router.js
-    component1s.controller.js
-component2s:
-    index.js
-    component2s.router.js
-    component2s.controller.js
-    helper.js
-...
+    schema.js
+    router.js
+    operations
+      access.js
+      create.js
+      delete.js
+      update.js
 ```
-## Module Imports
-
-For each component, importing the component _must_ produce the routing object (i.e., using `router.use(PATH, import.routes);`)
-
-It is assumed that the routes imported will provide the functionality, ideally linking to the `controller.js` and other files as necessary.
