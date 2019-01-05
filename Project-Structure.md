@@ -120,14 +120,15 @@ const accessor = (req, res, next) => {
 
 const executor = (err, req, res, next) => {
     if (err) {
-        return;
-    };
-    // we have access. Execute!
-    // get object representation from Mongoose
-    // send down the line
-    const obj = mongoose.get;
-    res.send(obj);
-    next();
+        next('router');
+    } else {
+        // we have access. Execute!
+        // get object representation from Mongoose
+        // send down the line
+        const obj = mongoose.get;
+        res.send(obj);
+        next();
+    }
 }
 
 const pkg = {'authorize': accessor, 'execute': executor};
