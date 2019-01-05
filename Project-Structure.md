@@ -89,6 +89,17 @@ router.delete("/:giftId", delete.authorize, delete.execute);
 export router;
 ```
 
+`gifts/operations/index.js` looks like this:
+
+``` js
+import access from './access';
+import create from './create';
+import update from './update';
+import delete from './delete';
+
+export { access, create, update, delete };
+```
+
 The `access.js`, `create.js`, `update.js`, and `delete.js` files look similar. Below is `access.js`:
 
 ``` js
