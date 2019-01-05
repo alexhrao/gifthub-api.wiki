@@ -39,6 +39,7 @@ src
     schema.js
     router.js
     operations
+      index.js
       access.js
       create.js
       delete.js
@@ -62,4 +63,34 @@ app.use("/", routes);
 
 const port = 3000;
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
+```
+
+`gifts/index.js` looks like this:
+
+``` js
+import router from './router';
+import schema from './schema';
+
+export {router, schema};
+```
+
+`gifts/router.js` looks like this:
+
+``` js
+import { access, create, update, delete } from './operations';
+import express from 'express';
+
+const router = express.Router();
+
+// for getting, we must check!
+router.get("/:giftId", checker, access);
+
+// for posting, we always need authorization
+router.post("/", checker, create);
+
+router.put("/:giftId", checker, update);
+
+router.delete("/:giftId", checker, delete);
+
+export router;
 ```
