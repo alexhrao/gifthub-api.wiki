@@ -119,6 +119,9 @@ const accessor = (req, res, next) => {
 }
 
 const executor = (err, req, res, next) => {
+    if (err) {
+        return;
+    };
     // we have access. Execute!
     // get object representation from Mongoose
     // send down the line
