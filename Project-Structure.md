@@ -88,3 +88,34 @@ router.delete("/:giftId", delete.authorize, delete.execute);
 
 export router;
 ```
+
+The `access.js`, `create.js`, `update.js`, and `delete.js` files look similar. Below is `access.js`:
+
+``` js
+import schema from '../schema.js';
+// import mongoose
+
+const accessor = (req, res, next) => {
+    // using Mongoose, make sure ID is accessible to user
+    req.params.giftId;
+    // if access, next
+    if (hasAccess) {
+        next();
+    } else {
+        res.send("401 // 403, depending");
+        next(new Error("Insufficient privileges");
+    }
+}
+
+const executor = (err, req, res, next) => {
+    // we have access. Execute!
+    // get object representation from Mongoose
+    // send down the line
+    const obj = mongoose.get;
+    res.send(obj);
+    next();
+}
+
+const pkg = {'authorize': accessor, 'execute': executor};
+export pkg as access;
+```
