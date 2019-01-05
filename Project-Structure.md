@@ -76,14 +76,17 @@ export schema from './schema';
 
 ``` js
 import { mongoose.Schema as Schema } from 'mongoose';
-
-export const schema = new Schema({
+const schema = new Schema({
     name: String,
     owner: ObjectId,
     target: ObjectId,
     cost: Float,
     groups: [ObjectId]
 });
+
+// any methods we might want would go here - perhaps "visualize", etc.
+
+export const Gift = mongoose.model("Gift", schema);
 ```
 
 `gifts/router.js` looks like this:
@@ -113,7 +116,7 @@ export delete from './delete';
 The `access.js`, `create.js`, `update.js`, and `delete.js` files look similar. Below is `access.js`:
 
 ``` js
-import schema from '../schema.js';
+import Gift from '../schema.js';
 // import mongoose
 
 const accessor = (req, res, next) => {
