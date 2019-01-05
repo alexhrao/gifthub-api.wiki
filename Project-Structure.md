@@ -44,3 +44,22 @@ src
       delete.js
       update.js
 ```
+
+Our `app.js` looks like this:
+
+``` js
+import { router as giftRouter } from './gifts';
+import { schema as giftSchema } from './gifts';
+import express from 'express';
+
+
+const app = express();
+const routes = app.Router();
+
+routes.use("/gifts", giftRouter);
+
+app.use("/", routes);
+
+const port = 3000;
+app.listen(port, () => console.log(`Example app listening on port ${port}!`));
+```
