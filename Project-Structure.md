@@ -42,7 +42,7 @@ src
       index.js
       access.js
       create.js
-      delete.js
+      remove.js
       update.js
 ```
 
@@ -92,14 +92,14 @@ export const Gift = mongoose.model("Gift", schema);
 `gifts/router.js` looks like this:
 
 ``` js
-import { access, create, update, delete } from './operations';
+import { access, create, update, remove } from './operations';
 import express from 'express';
 
 const router = express.Router();
 router.get("/:giftId", access.authorize, access.execute);
 router.post("/", create.authorize, create.execute);
 router.put("/:giftId", update.authorize, update.execute);
-router.delete("/:giftId", delete.authorize, delete.execute);
+router.delete("/:giftId", remove.authorize, remove.execute);
 
 export router;
 ```
@@ -110,10 +110,10 @@ export router;
 export access from './access';
 export create from './create';
 export update from './update';
-export delete from './delete';
+export remove from './remove';
 ```
 
-The `access.js`, `create.js`, `update.js`, and `delete.js` files look similar. Below is `access.js`:
+The `access.js`, `create.js`, `update.js`, and `remove.js` files look similar. Below is `access.js`:
 
 ``` js
 import Gift from '../schema.js';
@@ -127,23 +127,18 @@ const accessor = (req, res, next) => {
         next();
     } else {
         res.send("401 // 403, depending");
-        next(new Error("Insufficient privileges");
+        return;
     }
 }
 
-const executor = (err, req, res, next) => {
-    if (err) {
-        next('router');
-    } else {
-        // we have access. Execute!
-        // get object representation from Mongoose
-        // send down the line
-        const obj = mongoose.get;
-        res.send(obj);
-        next();
-    }
+const executor = (req, res, next) => {
+    // we have access. Execute!
+    // get object representation from Mongoose
+    // send down the line
+    const obj = mongoose.get;
+    res.send(obj);
+    next();
 }
 
-const pkg = {'authorize': accessor, 'execute': executor};
-export pkg as access;
+export const access = {'authorize': accessor, 'execute': executor};
 ```
